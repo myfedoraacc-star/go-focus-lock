@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GO! Focus Lock</string>
+    <string name="service_summary">Press the accessibility button to lock your phone and focus.</string>
+    <string name="service_description">GO! Focus Lock adds an accessibility button. Pressing it counts down 3, 2, 1, then shows a black GO! screen that blocks all other apps, Home, Back, Recents and the notification shade until the timer ends. It needs accessibility access only to draw that screen and to block the Back and Recents keys. It does not read your screen content or collect any data.</string>
+</resources>
