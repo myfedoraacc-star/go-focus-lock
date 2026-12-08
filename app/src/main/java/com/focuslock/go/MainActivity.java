@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
         startNow = button("Start a lock now", v -> {
             FocusLockService s = FocusLockService.get();
             if (s == null) {
-                Toast.makeText(this, "Turn on the service first (step 2)", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, isServiceEnabled() ? "Service is stuck: turn it OFF and ON again in Accessibility settings" : "Turn on the service first (step 2)", Toast.LENGTH_LONG).show();
             } else {
                 s.startSession();
             }
@@ -100,9 +100,18 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         boolean on = isServiceEnabled();
-        status.setText(on ? "● Service is ON — ready" : "○ Service is OFF — do step 2");
-        status.setTextColor(on ? 0xFF7CFC9A : 0xFFFF8A80);
-        startNow.setAlpha(on ? 1f : 0.5f);
+        boolean running = FocusLockService.get() != null;
+        if (on && running) {
+            status.setText("● Service is ON — ready");
+            status.setTextColor(0xFF7CFC9A);
+        } else if (on) {
+            status.setText("◐ Service is stuck — in Accessibility settings turn GO! Focus Lock OFF, then ON again");
+            status.setTextColor(0xFFFFD54F);
+        } else {
+            status.setText("○ Service is OFF — do step 2");
+            status.setTextColor(0xFFFF8A80);
+        }
+        startNow.setAlpha(on && running ? 1f : 0.5f);
     }
 
     // ---------------------------------------------------------------- duration
